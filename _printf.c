@@ -1,11 +1,12 @@
 #include "main.h"
 
 /**
- * handle_specifier - Handles conversion specifiers after '%'
- * @spec: The specifier character
- * @args: Variadic argument list
+ * handle_specifier - Handles a conversion specifier after '%'
+ * @spec: The conversion specifier character
+ * @args: The variadic argument list
  *
- * Return: Number of characters printed, or -1 on invalid trailing '%'
+ * Return: Number of characters printed.
+ *         Returns 2 for an unsupported specifier.
  */
 static int handle_specifier(char spec, va_list args)
 {
@@ -24,12 +25,12 @@ static int handle_specifier(char spec, va_list args)
 	write(1, &spec, 1);
 	return (2);
 }
-
 /**
  * _printf - Produces output according to a format string
- * @format: Format string containing directives
+ * @format: Format string containing characters and conversion specifiers
  *
- * Return: Number of characters printed, or -1 if format is NULL
+ * Return: Number of characters printed, or -1 if format is NULL,
+ *         or if the format string ends with '%'.
  */
 int _printf(const char *format, ...)
 {
